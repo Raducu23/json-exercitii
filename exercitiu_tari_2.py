@@ -1,14 +1,20 @@
 import requests
-base_url="https://country.io/name.json"
-europe=requests.get("https://restcountries.com/v3.1/region/europe").json()
-america=requests.get("https://restcountries.com/v3.1/region/americas").json()
-countries=[]
+
+europe = requests.get("https://countries.dev/region/Europe").json()
+america = requests.get("https://countries.dev/region/Americas").json()
+
+countries = []
+
 for country in europe:
-    countries.append(country["name"] ["common"])
+    countries.append(country["name"])
+
 for country in america:
-    if country["subregion"]=="south america":
-        countries.append(country["name"] ["common"])
+    if country["subregion"] == "South America":
+        countries.append(country["name"])
+
 countries.sort()
+
 for country in countries:
     print(country)
-    print("total countries:", len(countries)) 
+
+print("Total countries:", len(countries))
